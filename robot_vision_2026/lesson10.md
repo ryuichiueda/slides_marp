@@ -169,6 +169,7 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
     - 入力: PaliGemmaからのトークンとロボットの状態
     - 出力: 動作シーケンス
         - <span style="color:red">フローマッチングで</span>
+- 両者は同じネットワーク内でくっついている
 
 ---
 
