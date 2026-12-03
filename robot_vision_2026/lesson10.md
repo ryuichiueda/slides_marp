@@ -74,7 +74,7 @@ marp: true
 
 ---
 
-### PaLM-Eとの違い（VLAと呼ぶ理由）
+### PaLM-Eとの違い
 
 - ロボットの動作（言語レベルではなく<span style="color:red">数値レベル</span>のもの）も一緒に学習
     - 数値レベル: 関節の回転角や移動量などのこと
@@ -82,7 +82,6 @@ marp: true
             - Q: What should the robot do to `<task>`?
             - A: 変位: $(0.1, -0.2, 0)$、回転: $(10^\degree, 25^\degree, -7^\degree)$
 - $\Longrightarrow$ PaLM-Eと違って直接的にロボットの動作を出力可能
-    - 制御のレイヤーを考えるとRT-1の後継と考えることが妥当
 
 ---
 
