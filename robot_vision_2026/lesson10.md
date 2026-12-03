@@ -142,9 +142,19 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
 ### 何を学習するのか
 
 - $p(A_t | \boldsymbol{o}_t)$
-    - $A_t$: アクションチャンク
+    - $A_t$: 時刻$t$におけるアクションチャンク
         - 論文では1秒分（50Hzで50個）の動き
-    - $\boldsymbol{o}_t$: 
+        - 時刻というのはタスクの時間（FMの時間ではない）
+    - $\boldsymbol{o}_t = [
+    \boldsymbol{I}^1_t, 
+    \boldsymbol{I}^2_t, \dots
+    \boldsymbol{I}^n_t, 
+    \ell_t,
+    \boldsymbol{q}_t
+    ]$ 
+        - $\boldsymbol{I}^i_t$: 時刻$t$のカメラ$i$の画像
+        - $\ell_t$: 言葉によるタスクの提示
+        - $\boldsymbol{q}_t$: 関節角
 
 ---
 
