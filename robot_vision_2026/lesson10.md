@@ -170,6 +170,7 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
     - 出力: 動作シーケンス
         - <span style="color:red">フローマッチングで</span>
 - 両者は同じネットワーク内でくっついている
+    - Transfusion [[Zhou+ 2024]](https://arxiv.org/abs/2408.11039)
 
 ---
 
