@@ -80,7 +80,7 @@ style: |
 - その名の通りオープンなVLA
 - オープンにするときの要件
     - ユーザーのロボットが違うのでファインチューニングしやすくすると便利
-$\Longrightarrow$<span style="color:red">LoRA（次ページ）が使えるようになっている</span>
+$\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推奨</span>
        - （補足: 多種のロボットの訓練データで学習したVLAは、ファインチューニングなしでも少しのロボットの違いをある程度吸収）
 
 ---
