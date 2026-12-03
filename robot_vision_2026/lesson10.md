@@ -305,4 +305,5 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
 - 方法（キーワードだけ）
     - Adam[[Kingma and Ba 2014]](https://arxiv.org/abs/1412.6980)
     - AdamW[[Loshchilov and Hutter 2017]](https://arxiv.org/abs/1711.05101)
+    - 最適化法の文脈だと共役勾配法なども知っておかないといけない（が講師は忘れました）
 
