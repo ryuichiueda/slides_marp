@@ -34,23 +34,6 @@ style: |
 
 ---
 
-### パラメータの削減方法
-
-- 事前学習された$\alpha \times \beta$行列$W$に対し
-次の行列を準備
-     - 行列$A$（$d\times \beta$）
-     - 行列$B$（$\alpha \times d$）
-- ファインチューニングされた行列: $W' = W + BA$
-    - $W$のパラメータ数: $\alpha \beta$
-    - $BA$のパラメータ数: $(\alpha + \beta)d$
-        - 小さい$d$でパラメータ数削減
-- 入力の次元が$A$で落ちて$B$で元通りに
-    - 潜在空間による次元圧縮のようなもの
-
-![bg right:40% 100%](./figs/lora_matrixes.svg)
-
----
-
 ### Robotics Transformer 2（RT-2）[[Brohan2023]](https://arxiv.org/abs/2307.15818)（[サイト](https://robotics-transformer2.github.io/)）
 
 - この論文の概要: "We refer to such category of models as vision-language-action models (VLA) and ..."ということで、ここでVLAという言葉が出現
@@ -97,6 +80,23 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
         - どうやって少なくするかは次ページ
 
 ![bg right:32% 100%](./figs/LoRA.svg)
+
+---
+
+### パラメータの削減方法
+
+- 事前学習された$\alpha \times \beta$行列$W$に対し
+次の行列を準備
+     - 行列$A$（$d\times \beta$）
+     - 行列$B$（$\alpha \times d$）
+- ファインチューニングされた行列: $W' = W + BA$
+    - $W$のパラメータ数: $\alpha \beta$
+    - $BA$のパラメータ数: $(\alpha + \beta)d$
+        - 小さい$d$でパラメータ数削減
+- 入力の次元が$A$で落ちて$B$で元通りに
+    - 潜在空間による次元圧縮のようなもの
+
+![bg right:40% 100%](./figs/lora_matrixes.svg)
 
 ---
 
