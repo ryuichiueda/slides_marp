@@ -1,5 +1,11 @@
 ---
 marp: true
+style: |
+    .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    }
 ---
 
 <!-- footer: "ロボットビジョン第10回" -->
@@ -21,26 +27,10 @@ marp: true
 
 ## 今日やること
 
-- 本題の前に
-    - LoRA（low-rank adaptation）
 - VLA（vision-language-action model）、ロボット基盤モデル
     - [河原塚先生のスライド](https://speakerdeck.com/haraduka/miru2025-tiyutoriarujiang-yan-robotutoji-pan-moderunozui-qian-xian)も参考になります
+- 講義で扱っていないことの紹介
 
-
----
-
-## Low-Rank Adaptation（LoRA）[[Hu2021]](https://arxiv.org/abs/2106.09685)
-
-- 高効率なファインチューニング方法
-- アイデア（一般的に<span style="color:red">アダプター</span>と呼ばれるもの）
-    - 事前学習された行列状のパラメータを固定
-    - 横にファインチューニング用のモデルを
-    用意してパラメータの差分だけ計算
-        - 下のモデルよりパラメータ数を小さく
-            - 誤差逆伝搬の計算量が減る
-        - どうやって少なくするかは次ページ
-
-![bg right:32% 100%](./figs/LoRA.svg)
 
 ---
 
@@ -90,8 +80,23 @@ marp: true
 - その名の通りオープンなVLA
 - オープンにするときの要件
     - ユーザーのロボットが違うのでファインチューニングしやすくすると便利
-$\Longrightarrow$<span style="color:red">LoRAが使えるようになっている</span>
+$\Longrightarrow$<span style="color:red">LoRA（次ページ）が使えるようになっている</span>
        - （補足: 多種のロボットの訓練データで学習したVLAは、ファインチューニングなしでも少しのロボットの違いをある程度吸収）
+
+---
+
+## Low-Rank Adaptation（LoRA）[[Hu2021]](https://arxiv.org/abs/2106.09685)
+
+- 高効率なファインチューニング方法
+- アイデア（一般的に<span style="color:red">アダプター</span>と呼ばれるもの）
+    - 事前学習された行列状のパラメータを固定
+    - 横にファインチューニング用のモデルを
+    用意してパラメータの差分だけ計算
+        - 下のモデルよりパラメータ数を小さく
+            - 誤差逆伝搬の計算量が減る
+        - どうやって少なくするかは次ページ
+
+![bg right:32% 100%](./figs/LoRA.svg)
 
 ---
 
@@ -173,3 +178,117 @@ $\Longrightarrow$<span style="color:red">LoRAが使えるようになってい�
 - 今後
     - 自身の研究テーマについてもういっぺんよく考えてみましょう
         - 自身はロボットの何を解決したいのか、それは未解決なのかもういっぺん考えてみる
+
+---
+
+## おまけ1: 世界モデル[[Ha and Schmidhuber 2018]](https://arxiv.org/abs/1803.10122)（[サイト](https://worldmodels.github.io/)）
+
+- なにか: 未来の状態を予測し、ロボットを制御するモデル・アイデア
+    - 現在にも強い影響
+- 次の3つのANNで構成（図は次のページ）
+    - Vモデル（VAE model）: 時刻$t$の風景を潜在空間のベクトル$\boldsymbol{z}_t$に圧縮
+    - Mモデル（MDN-RNN model）: $\boldsymbol{z}_t$や行動$\boldsymbol{a}_t$などから<span style="color:red">$\boldsymbol{z}_{t+1}$を予測</span>
+        - MDN: mixture density network（混合ガウス分布を推定）
+        - RNN: recurrent neural network
+    - Cモデル（controller model）: 行動$\boldsymbol{a}_t$を出力
+
+<center style="color:red">次状態が予測ができると適切な行動を選択できるだろうという考え</center>
+
+---
+
+### モデル
+
+<div class="columns">
+<div>
+
+
+- Vモデル
+    - 普通のVAE
+
+![](figs/world_model_vae.svg)
+<span style="font-size:70%">image: CC-BY-SA 4.0 in [worldmodels/worldmodels.github.io](https://github.com/worldmodels/worldmodels.github.io)</span>
+
+</div>
+<div>
+
+- Mモデル
+    - RNNの先にMDNをつけて次の潜在ベクトルを予測させる
+    - $\boldsymbol{h}$: RNNの内部状態
+    - $\tau$: 「温度」
+
+![](https://raw.githubusercontent.com/worldmodels/worldmodels.github.io/refs/heads/master/assets/mdn_rnn_new.svg)<span style="font-size:70%">出典: 同左</span>
+
+</div>
+</div>
+
+---
+
+### Cモデルと全体の接続
+
+<div class="columns">
+<div>
+
+- Cモデル: 単なるアフィン変換
+    - $\boldsymbol{a}_t =W_c [\boldsymbol{z}_t \ \boldsymbol{h}_t] + \boldsymbol{b}_c$
+    - Cモデルが簡単に行動を選べるようにV、Mのほうを鍛える 
+    - covariance matrix adaptation evolution strategyというテクニックを使うらしい（各自調査を）
+
+</div>
+<div>
+
+- 全体（MDN、$\boldsymbol{z}_{t+1}$は使わない）
+    - $\boldsymbol{h}_t$のなかに次の状態の手がかり
+
+![](figs/world_model_schematic.svg)
+
+</div>
+</div>
+
+---
+
+### [[Ha and Schmidhuber 2018]](https://arxiv.org/abs/1803.10122)でできたこと
+
+- ゲーム環境内での学習
+    - V、Mと順に学習して最後にCをゲーム環境で学習
+- <span style="color:red">MDNの出力を使った学習（"training inside of the dream"）</span>
+    - 各行動に対して次にどうなるか分かっているので、損失の少ない行動を選べば可能
+
+---
+
+## おまけ2: 強化学習
+
+- やっていないけど重要
+- 講義の内容との関連
+    - LLMの調整（毒の作り方等に答えないようにする）
+    - ANNを使って制御則を獲得させる（[動画](https://youtu.be/d9agnoab5h8?si=4-X6kU7IqJQ_BmSE)）
+        - あるいはVLAが失敗するときの微調整にも使える
+
+---
+
+### これまで習ってきた損失関数の値を低減する仕組みとの違い
+
+- 複数の出力を待たないと損失関数が定義できない
+    - 例1: GPTの出力
+        - 学習中は1サブワードごとに損失関数が決まる
+        - 文全体の評価は文全体が出力されないとできない
+    - 例2: ロボットの制御（街中でどこか目的地に行きたい時）
+        - 次の行動について最初の右左折の評価が決まらない
+            - OK: 右折$\rightarrow$左折$\rightarrow$前進$\rightarrow$左折
+            - OK: 左折$\rightarrow$右折$\rightarrow$前進$\rightarrow$右折
+            - NG: 左折$\rightarrow$前進$\rightarrow$右折$\rightarrow$左折
+        - VLAだけだとうまくいかないときの対策が「もっとデータを」しかない
+
+<center style="color:red">どうするか・・・は書籍を紹介して終わり（次ページ）</center>
+
+---
+
+### 強化学習の独習
+
+- 最初はANNが関係ないものを（最初から混ぜるとわけわかんないです）
+    - 上田: 詳解確率ロボティクス, 講談社, 2019. の10章以降
+    - Sutton and Barto: 強化学習（第2版）, 共立出版, 2022. の第I部 
+- ANNを使う強化学習
+    - 和地: 基盤モデルのための強化学習, 講談社, 2026. 
+        - GPT-4で使われた方法が書いてあります
+    - Sutton and Barto: 強化学習（第2版）, 共立出版, 2022. の第II部 
+
