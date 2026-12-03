@@ -141,9 +141,10 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
 
 ### 何を学習するのか
 
-- $p(A_t^\tau | \boldsymbol{o}_t)$
+- $p(A_t | \boldsymbol{o}_t)$
     - $A_t$: アクションチャンク
         - 論文では1秒分（50Hzで50個）の動き
+    - $\boldsymbol{o}_t$: 
 
 ---
 
