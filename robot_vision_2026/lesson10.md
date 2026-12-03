@@ -303,5 +303,6 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
     $\rightarrow$難しいところ（だいたいは全体を統括するところ）と矛盾
     - 雑談: 人間でも何か成長しないなと思ったらやり方を変えないといけないかも
 - 方法（キーワードだけ）
-    - Adam、AdamW
+    - Adam[[Kingma and Ba 2014]](https://arxiv.org/abs/1412.6980)
+    - AdamW
 
