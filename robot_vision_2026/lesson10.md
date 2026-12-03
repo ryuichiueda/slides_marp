@@ -139,6 +139,12 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
 
 ---
 
+### 何を学習するのか
+
+- $p_{\boldsymbol{w}}(A_t^\tau | \boldsymbol{o}_t)$
+
+---
+
 ### 構造（[このページ](https://arxiv.org/html/2410.24164v3)の図3）
 
 - PaliGemma
