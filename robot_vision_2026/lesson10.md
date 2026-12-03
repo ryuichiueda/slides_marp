@@ -304,5 +304,5 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
     - 雑談: 人間でも何か成長しないなと思ったらやり方を変えないといけないかも
 - 方法（キーワードだけ）
     - Adam[[Kingma and Ba 2014]](https://arxiv.org/abs/1412.6980)
-    - AdamW
+    - AdamW[[Loshchilov and Hutter 2017]](https://arxiv.org/abs/1711.05101)
 
