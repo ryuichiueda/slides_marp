@@ -105,7 +105,7 @@ $\Longrightarrow$<span style="color:red">LoRA（次ページ）の使用を推�
 - 画像処理の部分: SigLIPとDINOv2という2つのモデルからそれぞれ独立にトークンを生成（詳細は論文の付録Dに）
     - SigLIP[[Zhai2023]](https://arxiv.org/abs/2303.15343): ゼロショットで画像分類するモデル
         - softmaxでの多数のものから物体を分類をするのではなく、画像と短文がどれだけ合っているか確率で出力
-        - 画像全体の説明をトークンに
+        - 画像全体をトークンに変換して出力することもできるのでこれを使用
     - DINOv2[[Oquab2023]](https://arxiv.org/abs/2304.07193): 画像の基盤モデル
         - 画像の低レベルの特徴量を抽出してトークンに
 - LLMのパート: Llama（Large Language Model Meta AI）
