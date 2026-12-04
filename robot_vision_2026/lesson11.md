@@ -32,7 +32,7 @@ marp: true
 
 - カメラ画像からカメラの位置・姿勢と被写体の3次元形状を復元する問題・技術
     - 位置・姿勢は以後あわせて「姿勢」と表現
-    - 参考: COLMAP[[Schönberger2016]](https://ieeexplore.ieee.org/document/7780814)
+    - 参考: [[Schönberger2016]](https://ieeexplore.ieee.org/document/7780814)
 - SLAM（simultaneous localization and mapping）との違い
    - Visual SLAMとあまり変わらないが、より被写体の形状に興味がある
        - 基本的なSfMはカメラの移動量を画像だけから求めようとする
