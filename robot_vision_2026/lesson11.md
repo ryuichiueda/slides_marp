@@ -148,7 +148,8 @@ marp: true
 ## 3D Gaussian splatting（3DGS）[[Kerbl2023]](https://arxiv.org/pdf/2308.04079)
 
 - NeRFのような光の表現を、ガウス分布を空間中に置いて表現
-    - ガウス分布: $\mathcal{N}(\boldsymbol{x} | \boldsymbol{\mu}, \Sigma) = \frac{1}{\sqrt{(2\pi)^n |\Sigma|}}
+    - ガウス分布: $\mathcal{N}(\boldsymbol{x} | \boldsymbol{\mu}, \Sigma) =$
+    $\frac{1}{\sqrt{(2\pi)^n |\Sigma|}}
 	\exp\left\{-\frac{1}{2}(\boldsymbol{x} - \boldsymbol{\mu})^\top \Sigma^{-1} (\boldsymbol{x} - \boldsymbol{\mu}) \right\}$
        - 3次元中で楕円状にぼやっと広がる色の塊
 - ANNは使わない（使う必要がなかった）
